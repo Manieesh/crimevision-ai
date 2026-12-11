@@ -63,7 +63,7 @@ def main() -> None:
     fields = [
         "frame_number", "person_track_id", "object_track_id", "object_class_id",
         "normalized_distance", "overlap_iou", "spatial_score", "persistence",
-        "interaction_score",
+        "interaction_score", "consecutive_hits",
     ]
     frame_number = 0
     try:
