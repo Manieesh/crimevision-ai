@@ -62,7 +62,7 @@ def main() -> None:
     analyzer = InteractionAnalyzer(history_size=12, threshold=0.48)
     fields = [
         "frame_number", "person_track_id", "object_track_id", "object_class_id",
-        "normalized_distance", "overlap_iou", "spatial_score", "persistence",
+        "normalized_distance", "overlap_ratio", "spatial_score", "persistence",
         "interaction_score", "consecutive_hits",
     ]
     frame_number = 0
