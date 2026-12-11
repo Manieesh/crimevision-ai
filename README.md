@@ -120,3 +120,31 @@ python -m unittest discover -s backend/tests -v
 Interaction outputs are heuristic spatial candidates, not verified ownership or intent. Temporal values are descriptors, not anomaly predictions. Open-set anomaly scoring is not yet implemented. Evaluate with annotated datasets before making performance or novelty claims.
 
 Do not commit private CCTV footage or other personally identifiable video to this repository. Do not expose the unauthenticated local API to the public internet.
+
+
+## Frontend component structure
+
+The React interface is split into reusable components, pages and API services:
+
+```text
+frontend/src/
+├── components/
+│   ├── Header.jsx
+│   ├── MetricCard.jsx
+│   ├── PipelineStatus.jsx
+│   └── Sidebar.jsx
+├── pages/
+│   ├── Dashboard.jsx
+│   ├── VideoAnalysis.jsx
+│   ├── InteractionAnalysis.jsx
+│   └── TemporalAnalysis.jsx
+├── services/
+│   └── api.js
+├── App.jsx
+├── main.jsx
+└── styles.css
+```
+
+Navigation is handled inside the React app. The dashboard and video-analysis page are connected to the FastAPI service. Interaction and temporal pages currently explain the implemented feature extractors and their limitations; they do not yet show per-frame charts or claim anomaly classification.
+
+After pulling frontend updates, run `cd frontend`, `npm install` (only if dependencies changed), then `npm run dev`. For a production compile check, run `npm run build` from the frontend directory.
