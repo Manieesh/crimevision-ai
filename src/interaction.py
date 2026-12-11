@@ -195,7 +195,7 @@ class InteractionAnalyzer:
                     # Keep the old field for compatibility; it now means
                     # normalized rectangle-edge gap, not centre distance.
                     "normalized_distance": round(item["normalized_gap"], 4),
-                    "overlap_iou": round(item["overlap_ratio"], 4),
+                    "overlap_ratio": round(item["overlap_ratio"], 4),
                     "spatial_score": round(item["spatial_score"], 4),
                     "persistence": round(persistence, 4),
                     "interaction_score": round(score, 4),
