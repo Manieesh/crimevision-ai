@@ -137,3 +137,23 @@ The CSV records frame number, timestamp, tracker ID (when available), class, con
 ## License and datasets
 
 Dataset licenses and usage terms remain with their respective owners. Review each dataset's official terms before downloading or redistributing it.
+
+
+## Improved human-object association baseline
+
+The interaction module now uses normalized bounding-box edge distance instead of centre distance, filters to portable-object classes by default, assigns each object to at most one nearest person, rejects ambiguous matches, and requires consecutive observations before emitting a candidate. Vehicles are intentionally excluded from person-object association because simple image proximity to a vehicle is not evidence of interaction.
+
+Run the interaction demo:
+
+```powershell
+git pull origin main
+python -m src.interaction_demo --source datasets/sample_videos/surveillance.mp4
+```
+
+Run regression tests:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+These outputs remain spatial interaction candidates, not ownership, intent, or anomaly predictions. Evaluate against manually annotated video before making accuracy claims.
