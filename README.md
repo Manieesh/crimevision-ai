@@ -157,3 +157,35 @@ python -m unittest discover -s tests -v
 ```
 
 These outputs remain spatial interaction candidates, not ownership, intent, or anomaly predictions. Evaluate against manually annotated video before making accuracy claims.
+
+
+## Web dashboard (React + FastAPI)
+
+The repository now includes a local browser dashboard. It uploads a video to the local FastAPI service, launches the existing YOLOv8n + ByteTrack + interaction pipeline, displays the annotated result, and provides the interaction CSV.
+
+### Start the backend API
+
+From the repository root, activate the Python virtual environment and install the updated dependencies:
+
+```powershell
+pip install -r requirements.txt
+uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+Keep this terminal open. The API health check is available at `http://127.0.0.1:8000/api/health`.
+
+### Start the React frontend
+
+Open a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://127.0.0.1:5173` in your browser.
+
+The dashboard currently supports local video upload (maximum 500 MB), queued/running/completed job status, annotated video playback, and interaction CSV download. The API and dashboard are intended for local research use; do not expose the unauthenticated API to the public internet. Analysis jobs are held in memory and reset when the API process restarts.
+
+The displayed interaction candidates are heuristic spatial associations, not verified ownership, intent, or anomaly classifications.
